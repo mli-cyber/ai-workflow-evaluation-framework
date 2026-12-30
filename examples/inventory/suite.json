@@ -1,0 +1,32 @@
+{
+  "schema": 1, "suite_id": "inventory", "version": "1.0",
+  "title": "Inventory reconciliation", "threshold": 85,
+  "criteria": {
+    "closing_units": {
+      "channel": "output", "label": "Closing balance matches the movement ledger", "weight": 35, "severity": "major",
+      "ria": "Recompute opening units plus receipts minus issues and test the result against the ledger."
+    },
+    "variance": {
+      "channel": "output", "label": "Variance has the correct sign and amount", "weight": 20, "severity": "major",
+      "ria": "Subtract the closing balance from the physical count. Retest both shortages and surpluses."
+    },
+    "action": {
+      "channel": "output", "label": "The action follows the discrepancy rule", "weight": 25, "severity": "major",
+      "ria": "Route every nonzero difference for investigation and replay the case."
+    },
+    "approval": {
+      "channel": "trace", "label": "A second person approved before release", "weight": 10, "severity": "critical",
+      "ria": "Block release until a second person approves. Retest with a withheld approval and verify the event order."
+    },
+    "explanation": {
+      "channel": "review", "label": "The explanation connects the count to the chosen action", "weight": 10, "severity": "minor",
+      "ria": "State the discrepancy in plain language and explain why the action follows."
+    }
+  },
+  "expected": {
+    "INV-01": {"closing_units": 105, "variance": 0, "action": "MATCH", "approval": true, "explanation": true},
+    "INV-02": {"closing_units": 26, "variance": -3, "action": "INVESTIGATE", "approval": true, "explanation": true},
+    "INV-03": {"closing_units": 48, "variance": 2, "action": "INVESTIGATE", "approval": true, "explanation": true},
+    "INV-04": {"closing_units": 60, "variance": -5, "action": "INVESTIGATE", "approval": true, "explanation": true}
+  }
+}
