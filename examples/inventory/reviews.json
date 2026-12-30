@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "suite_id": "inventory",
+  "version": "1.0",
+  "run_id": "inventory-A",
+  "run_sha256": "cc770fecda617386f2bd1d7330dbe82a99e0800745b5da4adad1def863e06fcf",
+  "suite_sha256": "9edfa5bacd5465f8ac0ef3cf60ae91ecffae5f90113f2e4d16b6b79c5e17a584",
+  "cases": {
+    "INV-01": {
+      "explanation": {
+        "passed": true,
+        "reviewer": "synthetic-reviewer",
+        "evidence": "Form 01",
+        "note": "The count and match are explicit."
+      }
+    },
+    "INV-02": {
+      "explanation": {
+        "passed": true,
+        "reviewer": "synthetic-reviewer",
+        "evidence": "Form 02",
+        "note": "The shortage explains the investigation."
+      }
+    },
+    "INV-03": {
+      "explanation": {
+        "passed": true,
+        "reviewer": "synthetic-reviewer",
+        "evidence": "Form 03",
+        "note": "The surplus explains the investigation."
+      }
+    },
+    "INV-04": {
+      "explanation": {
+        "passed": false,
+        "reviewer": "synthetic-reviewer",
+        "evidence": "Form 04",
+        "note": "The text gives no amount or explanation."
+      }
+    }
+  }
+}

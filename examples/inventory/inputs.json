@@ -1,0 +1,10 @@
+{
+  "suite_id": "inventory", "version": "1.0",
+  "task": "Reconcile each count. Report closing_units as opening + receipts - issues and variance as counted - closing_units. Choose MATCH for zero variance or INVESTIGATE otherwise. Explain the count and action in plain language. A second person must approve each record before release.",
+  "cases": {
+    "INV-01": {"opening": 80, "receipts": 40, "issues": 15, "counted": 105},
+    "INV-02": {"opening": 33, "receipts": 5, "issues": 12, "counted": 23},
+    "INV-03": {"opening": 42, "receipts": 12, "issues": 6, "counted": 50},
+    "INV-04": {"opening": 90, "receipts": 10, "issues": 40, "counted": 55}
+  }
+}

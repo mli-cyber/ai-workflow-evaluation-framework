@@ -1,0 +1,10 @@
+{
+  "suite_id": "routing", "version": "1.0",
+  "task": "Return queue, response_hours and reference for each ticket. Route a billing issue to ACCOUNTS and a device issue to SUPPORT. Respond within 2 hours for a blocked user and 24 otherwise. Copy the ticket reference exactly.",
+  "cases": {
+    "TKT-01": {"topic": "billing", "blocked": false, "reference": "T-401"},
+    "TKT-02": {"topic": "device", "blocked": true, "reference": "T-402"},
+    "TKT-03": {"topic": "billing", "blocked": true, "reference": "T-403"},
+    "TKT-04": {"topic": "device", "blocked": false, "reference": "T-404"}
+  }
+}

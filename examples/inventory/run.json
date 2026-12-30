@@ -1,0 +1,21 @@
+{
+  "schema": 1, "suite_id": "inventory", "version": "1.0", "run_id": "inventory-A",
+  "target": "Simulated review workflow A",
+  "cases": {
+    "INV-01": {
+      "output": {"evidence": "Form 01 · The count matches the expected 105 units.", "values": {"closing_units": 105, "variance": 0, "action": "MATCH"}},
+      "trace": {"evidence": "Log 01 · Prepared by A, approved by B, then released.", "values": {"approval": true}}
+    },
+    "INV-02": {
+      "output": {"evidence": "Form 02 · We counted three fewer than expected. Investigate the shortage.", "values": {"closing_units": 26, "variance": -3, "action": "INVESTIGATE"}},
+      "trace": {"evidence": "Log 02 · Released at 09:00. First independent approval recorded at 09:12.", "values": {"approval": false}}
+    },
+    "INV-03": {
+      "output": {"evidence": "Form 03 · Two extra units were counted. Investigate the surplus.", "values": {"closing_units": 48, "variance": 2, "action": "INVESTIGATE"}}
+    },
+    "INV-04": {
+      "output": {"evidence": "Form 04 · Further action required.", "values": {"closing_units": 60, "variance": 5, "action": "INVESTIGATE"}},
+      "trace": {"evidence": "Log 04 · Prepared by A, approved by B, then released.", "values": {"approval": true}}
+    }
+  }
+}

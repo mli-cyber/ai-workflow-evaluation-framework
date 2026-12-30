@@ -1,0 +1,24 @@
+{
+  "schema": 1, "suite_id": "routing", "version": "1.0",
+  "title": "Service ticket routing", "threshold": 85,
+  "criteria": {
+    "queue": {
+      "channel": "output", "label": "Queue matches the ticket topic", "weight": 60, "severity": "major",
+      "ria": "Correct the topic mapping and rerun one billing ticket and one device ticket."
+    },
+    "response_hours": {
+      "channel": "output", "label": "Response time follows the priority rule", "weight": 30, "severity": "major",
+      "ria": "Require the response time in hours and verify the blocked-user rule before submission."
+    },
+    "reference": {
+      "channel": "output", "label": "Reference matches the input ticket", "weight": 10, "severity": "minor",
+      "ria": "Copy the reference directly from the input and compare it before saving."
+    }
+  },
+  "expected": {
+    "TKT-01": {"queue": "ACCOUNTS", "response_hours": 24, "reference": "T-401"},
+    "TKT-02": {"queue": "SUPPORT", "response_hours": 2, "reference": "T-402"},
+    "TKT-03": {"queue": "ACCOUNTS", "response_hours": 2, "reference": "T-403"},
+    "TKT-04": {"queue": "SUPPORT", "response_hours": 24, "reference": "T-404"}
+  }
+}
